@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP за один день · Подготовка к экзамену</title>
+<meta name="description" content="17 видеоуроков по PHP и SQL, практика для OpenServer, готовое решение, самопроверка и шпаргалка.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b2130' rx='14'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='5' d='M21 21 9 32l12 11M43 21l12 11-12 11'/%3E%3Cpath stroke='%23ff7848' stroke-width='5' d='m37 12-10 40'/%3E%3C/svg%3E">
+<style>
+:root { --ink:#1b2130; --mute:#626d80; --line:#e3e7ee; --acc:#d9481c; --ok:#1b8a4b; }
+* { box-sizing:border-box; }
+body { margin:0; font:17px/1.55 -apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fff; display:grid; grid-template-columns:330px minmax(0,1fr); min-height:100vh; }
+nav { background:#f5f7fa; border-right:1px solid var(--line); padding:26px 18px 40px; position:sticky; top:0; height:100vh; overflow:auto; }
+nav > strong { font-size:21px; padding:0 10px; }
+nav > p { margin:4px 10px 0; color:var(--mute); font-size:15px; }
+nav h2 { font-size:14px; font-weight:600; margin:24px 10px 6px; display:flex; justify-content:space-between; }
+nav h2 span, nav a span { color:var(--mute); font-weight:400; }
+nav a { display:flex; gap:10px; align-items:baseline; padding:7px 10px; border-radius:8px; text-decoration:none; color:inherit; font-size:15px; line-height:1.35; }
+nav a b { font-weight:400; flex:1; }
+nav a i { width:15px; font-style:normal; color:var(--ok); font-weight:700; }
+nav a.done i::before { content:"✓"; }
+nav a:hover { background:#e9edf3; }
+nav a.now { background:var(--ink); color:#fff; } nav a.now span { color:#c3cad8; } nav a.now i { color:#7ee2a8; }
+main { padding:34px 48px 80px; max-width:1080px; width:100%; }
+h1 { font-size:36px; line-height:1.15; margin:0; letter-spacing:-.01em; }
+.meta { color:var(--mute); margin:6px 0 20px; }
+video { width:100%; border-radius:12px; background:#10141c; display:block; aspect-ratio:16/9; }
+h3 { font-size:21px; margin:32px 0 8px; }
+.do { border-left:3px solid var(--acc); padding-left:18px; } .do p { margin:0 0 10px; max-width:70ch; }
+code { font:.9em "SF Mono",Menlo,Consolas,monospace; background:#f0f2f6; padding:1px 5px; border-radius:4px; }
+details { border-bottom:1px solid var(--line); padding:10px 0; max-width:75ch; } summary { cursor:pointer; } details p { margin:8px 0 2px 18px; color:#3d475a; }
+.end { display:flex; align-items:center; gap:26px; margin-top:34px; }
+.end label { cursor:pointer; } .end input { width:18px; height:18px; vertical-align:-3px; margin-right:6px; accent-color:var(--ok); }
+.next { background:var(--acc); color:#fff; text-decoration:none; padding:10px 22px; border-radius:8px; font-weight:600; }
+.links { display:flex; flex-wrap:wrap; gap:8px 22px; margin-bottom:26px; font-size:15px; } .links a, .do a { color:var(--acc); }
+:focus-visible { outline:3px solid #7fb4ff; outline-offset:2px; }
+@media (max-width:820px) { body { display:block; } nav { position:static; height:auto; } main { padding:24px 18px 60px; } }
+
+:root { --acc:#bc3a15; }
+a { color:var(--acc); text-underline-offset:3px; }
+main { min-width:0; overflow-wrap:anywhere; }
+nav { scrollbar-width:thin; }
+#toggle { display:none; }
+.links { align-items:center; gap:10px 24px; margin-bottom:12px; }
+.links .practice { padding:9px 16px; border-radius:8px; color:white; background:var(--ink); text-decoration:none; font-weight:600; }
+.links .practice:hover { background:#394257; }
+.setup { margin:0 0 26px; padding:0 0 16px; max-width:none; font-size:15px; }
+.setup summary { color:#435065; }
+.setup ol { padding-left:22px; max-width:76ch; }
+.setup li { margin:6px 0; }
+.setup .links { margin-left:18px; }
+.end { flex-wrap:wrap; gap:12px 24px; }
+@media (max-width:820px) {
+  nav { padding:15px 18px; border:0; border-bottom:1px solid var(--line); }
+  nav > strong { padding:0; font-size:19px; }
+  nav > p { margin:2px 0 0; font-size:14px; }
+  nav > .intro { display:none; }
+  #toggle { display:block; float:right; border:1px solid #c8cfd8; border-radius:8px; padding:9px 12px; color:var(--ink); background:white; line-height:1.35; font-family:inherit; font-size:15px; font-weight:600; }
+  #toggle[aria-expanded="false"] ~ #lessons { display:none; }
+  nav a { min-height:44px; align-items:center; }
+  main { padding:18px 16px 46px; }
+  .links { gap:10px 18px; font-size:14px; }
+  .links .practice { padding:9px 12px; }
+  .setup { font-size:14px; margin-bottom:20px; }
+  h1 { font-size:clamp(25px,6.6vw,32px); }
+  .meta { font-size:15px; margin-bottom:14px; }
+  h3 { margin-top:22px; }
+  .end { justify-content:space-between; }
+}
+</style></head><body>
+<nav aria-label="Уроки"><button type="button" aria-controls="lessons" aria-expanded="false" id="toggle">Все уроки ▾</button><strong>PHP за один день</strong><p class="intro">17 уроков · 1 ч 31 мин видео</p><p id="count"></p><div id="lessons"><h2>Старт <span>40 мин</span></h2><a href="#01" data-id="01"><i></i><b>Что будет на экзамене</b><span>1:40</span></a><a href="#02" data-id="02"><i></i><b>OpenServer: запускаем сайт</b><span>5:43</span></a><h2>База данных <span>1 ч 30 мин</span></h2><a href="#03" data-id="03"><i></i><b>База данных и phpMyAdmin</b><span>5:15</span></a><a href="#04" data-id="04"><i></i><b>SQL: достаём данные</b><span>4:19</span></a><a href="#05" data-id="05"><i></i><b>SQL: добавляем, меняем, удаляем</b><span>4:12</span></a><h2>PHP с нуля <span>2 ч</span></h2><a href="#06" data-id="06"><i></i><b>PHP: переменные и условия</b><span>5:04</span></a><a href="#07" data-id="07"><i></i><b>PHP: массивы, циклы и функции</b><span>5:08</span></a><a href="#08" data-id="08"><i></i><b>PHP и HTML: страница и форма</b><span>5:36</span></a><h2>Сайт <span>3 ч 30 мин</span></h2><a href="#09" data-id="09"><i></i><b>Как устроена заготовка</b><span>6:59</span></a><a href="#10" data-id="10"><i></i><b>Удаляем книгу</b><span>5:20</span></a><a href="#11" data-id="11"><i></i><b>Добавляем книгу: проверяем поля</b><span>6:35</span></a><a href="#12" data-id="12"><i></i><b>Добавляем книгу: сохраняем</b><span>4:44</span></a><a href="#13" data-id="13"><i></i><b>Редактируем пользователя</b><span>7:41</span></a><a href="#14" data-id="14"><i></i><b>JavaScript: самое простое</b><span>5:35</span></a><h2>Документы <span>1 ч</span></h2><a href="#15" data-id="15"><i></i><b>Диаграмма Use Case</b><span>4:35</span></a><a href="#16" data-id="16"><i></i><b>Шесть тест-кейсов</b><span>5:06</span></a><h2>Финал <span>1 ч 20 мин</span></h2><a href="#17" data-id="17"><i></i><b>Репетиция: весь экзамен по шагам</b><span>7:51</span></a></div></nav>
+<main>
+<div class="links">
+<a class="practice" href="practice.zip" download>Скачать практику</a>
+<a href="php.pdf" target="_blank" rel="noopener">Шпаргалка PDF</a>
+<a href="https://github.com/kiflif/php-exam/releases/download/v1.0/php-exam.zip">Весь курс с видео · 135 МБ</a>
+</div>
+<details class="setup"><summary>Как запустить практику в OpenServer на Windows</summary>
+<ol>
+<li>Скачай <a href="practice.zip" download>практику</a> и распакуй ZIP. В нём есть заготовка сайта, решение, самопроверка и документы. Видео можно смотреть прямо здесь.</li>
+<li>Установи <a href="https://ospanel.io/download/" target="_blank" rel="noopener">OpenServer 5.4.3</a> с Microsoft Visual C++. В настройках выбери PHP 7.2.</li>
+<li>Нажми на флажок OpenServer в трее и выбери «Папка с сайтами». Скопируй из «скопировать в domains» три папки в <code>domains</code> — <code>library</code>, <code>solution</code> и <code>check</code>.</li>
+<li>Запусти или перезапусти сервер. Дождись зелёного флажка. Открой «Дополнительно» → «PHPMyAdmin». Для учебной базы введи имя <code>root</code>, пароль оставь пустым. Через «Импорт» загрузи файл <code>domains\library\db\init.sql</code>.</li>
+<li>Теперь ссылки ниже откроются на твоём компьютере. Адресу <code>127.0.0.1:8872/library_site</code> из видео соответствует <code>http://library/</code> в OpenServer.</li>
+</ol>
+<div class="links"><a href="http://library/" target="_blank" rel="noopener noreferrer">Мой сайт</a>
+<a href="http://check/" target="_blank" rel="noopener noreferrer">Проверить мою работу</a>
+<a href="http://solution/" target="_blank" rel="noopener noreferrer">Готовое решение</a></div>
+</details>
+<section id="l01" hidden>
+<h1>Что будет на экзамене</h1>
+<p class="meta">Урок 1 · видео 1:40 · практика 5 мин</p>
+<video controls playsinline preload="metadata" data-src="video/01.mp4" aria-label="Видео урока 01"></video>
+<h3>Сделай руками</h3><div class="do"><p><a href="practice.zip" download>Скачай файлы для практики</a>, распакуй архив и открой папку «практика».<br>В ней та же заготовка, которую дают на экзамене.</p></div>
+<h3>Проверь себя</h3><details><summary>Какие три файла надо дописать?</summary><p>index.php — удаление, add.php — добавление книги, edit_user.php — редактирование пользователя.</p></details><details><summary>Можно ли на экзамене взять шпаргалку или телефон?</summary><p>Нет. По правилам запрещены интернет, гаджеты, флешки, книги и заметки. Поэтому всё набираем руками и запоминаем.</p></details>
+<div class="end"><label><input type="checkbox" data-done="01"> Урок пройден</label><a class="next" href="#02">Дальше</a></div>
+</section><section id="l02" hidden>
+<h1>OpenServer: запускаем сайт</h1>
+<p class="meta">Урок 2 · видео 5:43 · практика 25 мин</p>
+<video controls playsinline preload="metadata" data-src="video/02.mp4" aria-label="Видео урока 02"></video>
+<h3>Сделай руками</h3><div class="do"><p>Установи OpenServer и скопируй в него три папки: всё по шагам в файле «Прочитай сначала».<br>Потом создай файл <code>hello.php</code> в папке <code>domains\library</code>, рядом с <code>index.php</code>, и напечатай в нём две строки.<br>Открой <a href="http://library/hello.php" target="_blank" rel="noopener noreferrer">http://library/hello.php</a><br>Получилось, если видно: «Привет! Я работаю.»</p></div>
+<h3>Проверь себя</h3><details><summary>Почему файл .php нельзя открыть двойным щелчком?</summary><p>PHP выполняет сервер. Открывать надо адрес сайта, а не файл.</p></details><details><summary>Страница показала Parse error и строку 12. Где искать ошибку?</summary><p>В строке 12 или на одну-две выше: чаще всего там не хватает точки с запятой, кавычки или скобки.</p></details>
+<div class="end"><label><input type="checkbox" data-done="02"> Урок пройден</label><a class="next" href="#03">Дальше</a></div>
+</section><section id="l03" hidden>
+<h1>База данных и phpMyAdmin</h1>
+<p class="meta">Урок 3 · видео 5:15 · практика 20 мин</p>
+<video controls playsinline preload="metadata" data-src="video/03.mp4" aria-label="Видео урока 03"></video>
+<h3>Сделай руками</h3><div class="do"><p>Открой phpMyAdmin: флажок → Дополнительно → PHPMyAdmin. Имя <code>root</code>, пароль пустой.<br>Загрузи <code>init.sql</code>, он лежит в <code>domains\library\db</code>.<br>Получилось, если строк в таблицах: <code>books</code> 7, <code>genres</code> 6, <code>users</code> 5.</p></div>
+<h3>Проверь себя</h3><details><summary>Что такое id?</summary><p>Уникальный номер строки. База ставит его сама, двух одинаковых не бывает.</p></details><details><summary>Почему в books лежит genre_id, а не название жанра?</summary><p>Название записано один раз в таблице genres, а книга хранит только номер. Это и есть связь таблиц.</p></details>
+<div class="end"><label><input type="checkbox" data-done="03"> Урок пройден</label><a class="next" href="#04">Дальше</a></div>
+</section><section id="l04" hidden>
+<h1>SQL: достаём данные</h1>
+<p class="meta">Урок 4 · видео 4:19 · практика 30 мин</p>
+<video controls playsinline preload="metadata" data-src="video/04.mp4" aria-label="Видео урока 04"></video>
+<h3>Сделай руками</h3><div class="do"><p>Покажи название и год книг, которые вышли после 1950 года.<br>Сначала старые, потом новые.<br>Получилось, если в ответе три книги и первая — «Витя Малеев в школе и дома».</p></div>
+<h3>Проверь себя</h3><details><summary>Как выбрать книги, которых больше четырёх?</summary><p>SELECT * FROM books WHERE copies &gt; 4;</p></details><details><summary>Как найти книги со словом «Мастер» в названии?</summary><p>SELECT * FROM books WHERE title LIKE &#x27;%Мастер%&#x27;;</p></details><details><summary>Зачем JOIN?</summary><p>Чтобы вместо номера жанра получить его название из таблицы genres.</p></details>
+<div class="end"><label><input type="checkbox" data-done="04"> Урок пройден</label><a class="next" href="#05">Дальше</a></div>
+</section><section id="l05" hidden>
+<h1>SQL: добавляем, меняем, удаляем</h1>
+<p class="meta">Урок 5 · видео 4:12 · практика 25 мин</p>
+<video controls playsinline preload="metadata" data-src="video/05.mp4" aria-label="Видео урока 05"></video>
+<h3>Сделай руками</h3><div class="do"><p>1. Добавь любую книгу через <code>INSERT</code>.<br>2. Поменяй ей <code>copies</code> через <code>UPDATE</code> по её <code>id</code>.<br>3. Удали её через <code>DELETE</code> по тому же <code>id</code>.<br>Получилось, если в <code>books</code> снова семь книг.</p></div>
+<h3>Проверь себя</h3><details><summary>Что сделает DELETE FROM books; без WHERE?</summary><p>Удалит все книги.</p></details><details><summary>Как изменить количество у книги с номером 3?</summary><p>UPDATE books SET copies = 10 WHERE id = 3;</p></details>
+<div class="end"><label><input type="checkbox" data-done="05"> Урок пройден</label><a class="next" href="#06">Дальше</a></div>
+</section><section id="l06" hidden>
+<h1>PHP: переменные и условия</h1>
+<p class="meta">Урок 6 · видео 5:04 · практика 30 мин</p>
+<video controls playsinline preload="metadata" data-src="video/06.mp4" aria-label="Видео урока 06"></video>
+<h3>Сделай руками</h3><div class="do"><p>В папке <code>domains\library</code> создай файл <code>test.php</code>.<br>Положи в <code>$pages</code> число 600. Если страниц больше 500, выведи «Толстая», иначе — «Тонкая».<br>Открой файл в браузере, потом поменяй 600 на 200.</p></div>
+<h3>Проверь себя</h3><details><summary>Чем отличается = от ===?</summary><p>Одно равно кладёт значение в переменную, три — сравнивают.</p></details><details><summary>Как записать «меньше 1 или больше 100»?</summary><p>$copies &lt; 1 || $copies &gt; 100</p></details>
+<div class="end"><label><input type="checkbox" data-done="06"> Урок пройден</label><a class="next" href="#07">Дальше</a></div>
+</section><section id="l07" hidden>
+<h1>PHP: массивы, циклы и функции</h1>
+<p class="meta">Урок 7 · видео 5:08 · практика 35 мин</p>
+<video controls playsinline preload="metadata" data-src="video/07.mp4" aria-label="Видео урока 07"></video>
+<h3>Сделай руками</h3><div class="do"><p>В <code>test.php</code> заведи <code>$title</code> и пустой массив <code>$errors</code>.<br>Если название пустое, положи сообщение в <code>$errors['title']</code>.<br>Ошибок нет — выведи «Сохраняем», иначе выведи сообщение.</p></div>
+<h3>Проверь себя</h3><details><summary>Что делает foreach?</summary><p>Берёт элементы массива по одному и для каждого выполняет код в фигурных скобках.</p></details><details><summary>Зачем массив $errors?</summary><p>Складываем туда сообщения об ошибках. Пустой — значит всё заполнено верно и можно сохранять.</p></details><details><summary>Что вернёт trim(&#x27;  Чехов  &#x27;)?</summary><p>Чехов — без пробелов по краям.</p></details>
+<div class="end"><label><input type="checkbox" data-done="07"> Урок пройден</label><a class="next" href="#08">Дальше</a></div>
+</section><section id="l08" hidden>
+<h1>PHP и HTML: страница и форма</h1>
+<p class="meta">Урок 8 · видео 5:36 · практика 30 мин</p>
+<video controls playsinline preload="metadata" data-src="video/08.mp4" aria-label="Видео урока 08"></video>
+<h3>Сделай руками</h3><div class="do"><p>Открой <code>hello.php</code> из второго урока, сотри старое и напиши: форма с полем <code>name</code>, кнопка и приветствие под ней.<br>Введи своё имя, потом введи <code>&lt;b&gt;Mark&lt;/b&gt;</code>.<br>На странице должны быть видны сами угловые скобки.</p></div>
+<h3>Проверь себя</h3><details><summary>Чем GET отличается от POST?</summary><p>Данные GET видны в адресе — так ищут. POST отправляет их внутри запроса — так сохраняют и удаляют.</p></details><details><summary>Откуда PHP знает имя поля?</summary><p>Из атрибута name: &lt;input name=&quot;title&quot;&gt; придёт как $_POST[&#x27;title&#x27;].</p></details><details><summary>Зачем функция e()?</summary><p>Она превращает теги в обычный текст, чтобы чужой код не выполнился на странице.</p></details>
+<div class="end"><label><input type="checkbox" data-done="08"> Урок пройден</label><a class="next" href="#09">Дальше</a></div>
+</section><section id="l09" hidden>
+<h1>Как устроена заготовка</h1>
+<p class="meta">Урок 9 · видео 6:59 · практика 30 мин</p>
+<video controls playsinline preload="metadata" data-src="video/09.mp4" aria-label="Видео урока 09"></video>
+<h3>Сделай руками</h3><div class="do"><p>В <code>index.php</code> подключи наверху <code>config.php</code>, добавь строку с <code>$notice</code> и перенеси <code>header.php</code> под <code>$pageTitle</code>.<br>Проверь: <a href="http://library/" target="_blank" rel="noopener noreferrer">http://library/</a></p></div>
+<h3>Проверь себя</h3><details><summary>Зачем знак вопроса в запросе?</summary><p>Значение уходит в базу отдельно от команды, и вредный текст не станет частью запроса.</p></details><details><summary>Почему header.php подключаем после обработки формы?</summary><p>Перенаправление работает, только пока страница ещё ничего не вывела.</p></details>
+<div class="end"><label><input type="checkbox" data-done="09"> Урок пройден</label><a class="next" href="#10">Дальше</a></div>
+</section><section id="l10" hidden>
+<h1>Удаляем книгу</h1>
+<p class="meta">Урок 10 · видео 5:20 · практика 30 мин</p>
+<video controls playsinline preload="metadata" data-src="video/10.mp4" aria-label="Видео урока 10"></video>
+<h3>Сделай руками</h3><div class="do"><p>В <code>index.php</code> напиши блок удаления, в <code>script.js</code> допиши фразу «Отменить удаление будет нельзя.»<br>Проверь: <a href="http://library/" target="_blank" rel="noopener noreferrer">http://library/</a><br>Потом открой самопроверку: <a href="http://check/" target="_blank" rel="noopener noreferrer">http://check/</a></p></div>
+<h3>Проверь себя</h3><details><summary>Какие четыре действия в удалении?</summary><p>Взять id, подготовить DELETE с WHERE, выполнить, перейти на список.</p></details><details><summary>Зачем exit после header?</summary><p>Чтобы остальной код страницы не выполнялся.</p></details>
+<div class="end"><label><input type="checkbox" data-done="10"> Урок пройден</label><a class="next" href="#11">Дальше</a></div>
+</section><section id="l11" hidden>
+<h1>Добавляем книгу: проверяем поля</h1>
+<p class="meta">Урок 11 · видео 6:35 · практика 45 мин</p>
+<video controls playsinline preload="metadata" data-src="video/11.mp4" aria-label="Видео урока 11"></video>
+<h3>Сделай руками</h3><div class="do"><p>В <code>add.php</code> перенеси <code>header.php</code> вниз и напиши шаги 1–4.<br>Открой <a href="http://library/add.php" target="_blank" rel="noopener noreferrer">http://library/add.php</a><br>Пустая форма — семь ошибок. Год 1399 и 500 книг — две.<br>Потом самопроверка: <a href="http://check/" target="_blank" rel="noopener noreferrer">http://check/</a></p></div>
+<h3>Проверь себя</h3><details><summary>Почему форма не очищается после ошибки?</summary><p>Введённое лежит в $old, а поля берут значение оттуда.</p></details><details><summary>Какие границы у года и количества?</summary><p>Год — от 1400 до текущего, количество — от 1 до 100.</p></details>
+<div class="end"><label><input type="checkbox" data-done="11"> Урок пройден</label><a class="next" href="#12">Дальше</a></div>
+</section><section id="l12" hidden>
+<h1>Добавляем книгу: сохраняем</h1>
+<p class="meta">Урок 12 · видео 4:44 · практика 30 мин</p>
+<video controls playsinline preload="metadata" data-src="video/12.mp4" aria-label="Видео урока 12"></video>
+<h3>Сделай руками</h3><div class="do"><p>В <code>add.php</code> напиши шаг 5, убери <code>novalidate</code>, добавь <code>required</code> году и издательству.<br>Проверь: <a href="http://library/add.php" target="_blank" rel="noopener noreferrer">http://library/add.php</a><br>Потом самопроверка: <a href="http://check/" target="_blank" rel="noopener noreferrer">http://check/</a></p></div>
+<h3>Проверь себя</h3><details><summary>Что значит &#x27;ssissisi&#x27;?</summary><p>Типы восьми значений по порядку: s — строка, i — целое число.</p></details><details><summary>Зачем переходить на список после сохранения?</summary><p>Иначе обновление страницы отправит форму ещё раз и добавит вторую такую же книгу.</p></details><details><summary>Что делает novalidate?</summary><p>Отключает проверку в браузере. По заданию она нужна, поэтому слово убираем.</p></details>
+<div class="end"><label><input type="checkbox" data-done="12"> Урок пройден</label><a class="next" href="#13">Дальше</a></div>
+</section><section id="l13" hidden>
+<h1>Редактируем пользователя</h1>
+<p class="meta">Урок 13 · видео 7:41 · практика 40 мин</p>
+<video controls playsinline preload="metadata" data-src="video/13.mp4" aria-label="Видео урока 13"></video>
+<h3>Сделай руками</h3><div class="do"><p>Допиши <code>edit_user.php</code> в папке <code>domains\library</code>.<br>Сначала оставь <code>novalidate</code> и введи <code>89181234567</code>: ошибку должен показать PHP.<br>Потом убери <code>novalidate</code>: ошибку покажет браузер.<br>В конец <code>config.php</code> — обработчик ошибок.<br>Список: <a href="http://library/users.php" target="_blank" rel="noopener noreferrer">http://library/users.php</a><br>Самопроверка: <a href="http://check/" target="_blank" rel="noopener noreferrer">http://check/</a></p></div>
+<h3>Проверь себя</h3><details><summary>Какой формат телефона требуют?</summary><p>+7(999)123-45-67 — без пробелов.</p></details><details><summary>Что будет без WHERE id = ? в UPDATE?</summary><p>Одинаковые данные получат все пользователи.</p></details>
+<div class="end"><label><input type="checkbox" data-done="13"> Урок пройден</label><a class="next" href="#14">Дальше</a></div>
+</section><section id="l14" hidden>
+<h1>JavaScript: самое простое</h1>
+<p class="meta">Урок 14 · видео 5:35 · практика 15 мин</p>
+<video controls playsinline preload="metadata" data-src="video/14.mp4" aria-label="Видео урока 14"></video>
+<h3>Сделай руками</h3><div class="do"><p>1. Проверь, что в <code>assets/script.js</code> есть предупреждение.<br>2. Создай файл <code>count.html</code>, набери пример и открой двойным щелчком.<br>3. Нажми кнопку с пустым полем и с текстом.</p></div>
+<h3>Проверь себя</h3><details><summary>Где выполняется JavaScript, а где PHP?</summary><p>JavaScript — в браузере, PHP — на сервере.</p></details><details><summary>Почему мало проверки в браузере?</summary><p>Её легко отключить, поэтому сервер проверяет ещё раз.</p></details>
+<div class="end"><label><input type="checkbox" data-done="14"> Урок пройден</label><a class="next" href="#15">Дальше</a></div>
+</section><section id="l15" hidden>
+<h1>Диаграмма Use Case</h1>
+<p class="meta">Урок 15 · видео 4:35 · практика 25 мин</p>
+<video controls playsinline preload="metadata" data-src="video/15.mp4" aria-label="Видео урока 15"></video>
+<h3>Сделай руками</h3><div class="do"><p>Нарисуй диаграмму по памяти, можно на бумаге.<br>Потом сравни с <a href="use-case.png" target="_blank" rel="noopener noreferrer">решение/use-case.png</a>: кто снаружи,<br>что внутри, куда смотрят стрелки.</p></div>
+<h3>Проверь себя</h3><details><summary>Кто такой актёр?</summary><p>Тот, кто пользуется системой. Стоит снаружи прямоугольника.</p></details><details><summary>Куда смотрит стрелка include?</summary><p>От основного действия к тому, без которого оно не выполняется.</p></details>
+<div class="end"><label><input type="checkbox" data-done="15"> Урок пройден</label><a class="next" href="#16">Дальше</a></div>
+</section><section id="l16" hidden>
+<h1>Шесть тест-кейсов</h1>
+<p class="meta">Урок 16 · видео 5:06 · практика 25 мин</p>
+<video controls playsinline preload="metadata" data-src="video/16.mp4" aria-label="Видео урока 16"></video>
+<h3>Сделай руками</h3><div class="do"><p>Открой <a href="testing-template.docx" download>практика/testing-template.docx</a>.<br>Заполни две карточки: один успех и один отказ.<br>Сверь с <a href="test-cases.docx" download>решение/тест-кейсы.docx</a>.</p></div>
+<h3>Проверь себя</h3><details><summary>Какие значения проверять у количества экземпляров?</summary><p>На границах: 0 и 1, 100 и 101.</p></details><details><summary>Когда ставить Fail?</summary><p>Когда фактический результат не совпал с ожидаемым.</p></details>
+<div class="end"><label><input type="checkbox" data-done="16"> Урок пройден</label><a class="next" href="#17">Дальше</a></div>
+</section><section id="l17" hidden>
+<h1>Репетиция: весь экзамен по шагам</h1>
+<p class="meta">Урок 17 · видео 7:51 · практика 70 мин</p>
+<video controls playsinline preload="metadata" data-src="video/17.mp4" aria-label="Видео урока 17"></video>
+<h3>Сделай руками</h3><div class="do"><p>Перенеси свою папку <code>library</code> из <code>domains</code> в другое место, это запас.<br>Дальше как на экзамене: скопируй чистую <code>практика/library_site</code> в <code>domains</code>, назови её <code>library</code>, перезапусти OpenServer и напиши код в трёх файлах заново.<br>В конце открой <a href="http://check/" target="_blank" rel="noopener noreferrer">http://check/</a> — 39 проверок.</p></div>
+<h3>Проверь себя</h3><details><summary>Какая схема у любой формы?</summary><p>Забрать → проверить → сохранить → перейти.</p></details>
+<div class="end"><label><input type="checkbox" data-done="17"> Урок пройден</label></div>
+</section></main>
+<noscript>Включите JavaScript для выбора урока или скачайте курс целиком.</noscript><script>
+const links = [...document.querySelectorAll('nav a')];
+const ids = links.map(a => a.dataset.id);
+const toggle = document.getElementById('toggle');
+function menu(expanded) {
+  toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.textContent = expanded ? 'Свернуть ▴' : 'Все уроки ▾';
+}
+toggle.addEventListener('click', () => menu(toggle.getAttribute('aria-expanded') !== 'true'));
+let done = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem('php-exam-progress') || '[]');
+  done = new Set(saved.filter(id => ids.includes(id)));
+} catch {}
+function mark() {
+  links.forEach(a => a.classList.toggle('done', done.has(a.dataset.id)));
+  document.getElementById('count').textContent = 'Пройдено ' + done.size + ' из ' + links.length;
+}
+function showLesson() {
+  const hash = location.hash.slice(1);
+  const id = ids.includes(hash) ? hash : ids.find(x => !done.has(x)) || ids[0];
+  document.querySelectorAll('main section').forEach(section => {
+    const video = section.querySelector('video');
+    section.hidden = section.id !== 'l' + id;
+    if (section.hidden) {
+      video.pause();
+    } else {
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      document.title = section.querySelector('h1').textContent + ' · PHP за один день';
+    }
+  });
+  links.forEach(a => {
+    const active = a.dataset.id === id;
+    a.classList.toggle('now',active);
+    if (active) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  menu(false);
+  const selected = document.querySelector('nav .now');
+  if (matchMedia('(min-width:821px)').matches) selected.scrollIntoView({block:'nearest'});
+  scrollTo(0,0);
+}
+links.forEach(a => a.addEventListener('click', () => menu(false)));
+document.querySelectorAll('[data-done]').forEach(box => {
+  box.checked = done.has(box.dataset.done);
+  box.onchange = () => {
+    done[box.checked ? 'add' : 'delete'](box.dataset.done);
+    try { localStorage.setItem('php-exam-progress', JSON.stringify([...done])); } catch {}
+    mark();
+  };
+});
+addEventListener('hashchange', showLesson);
+mark();
+showLesson();
+</script></body></html>
